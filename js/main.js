@@ -626,6 +626,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Case study Before/After photo tap-to-zoom lightbox
+  document.querySelectorAll('.case-img-wrap[data-img]').forEach((wrap) => {
+    wrap.addEventListener('click', () => {
+      const imgSrc = wrap.getAttribute('data-img');
+      const title = wrap.getAttribute('data-title');
+      if (imgSrc) openImageModal(imgSrc, title);
+    });
+    wrap.setAttribute('tabindex', '0');
+    wrap.setAttribute('role', 'button');
+    wrap.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const imgSrc = wrap.getAttribute('data-img');
+        const title = wrap.getAttribute('data-title');
+        if (imgSrc) openImageModal(imgSrc, title);
+      }
+    });
+  });
+
   if (closeImageModalBtn) {
     closeImageModalBtn.addEventListener('click', closeImageModal);
   }
